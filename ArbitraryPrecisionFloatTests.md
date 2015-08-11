@@ -30,7 +30,7 @@ Another way is self testing with an extended precision: we use higher precision,
     self assert: (f_double asArbitraryPrecisionFloatNumBits: p) = f_single.
 ```
 
-But such test is subject to DoubleRoundingProblem and must be handled with care. In case of exact tie, we can for example retry with quadruple precision.
+But such test is subject to [DoubleRoundingProblem](DoubleRoundingProblem) and must be handled with care. In case of exact tie, we can for example retry with quadruple precision.
 
 Another possibility is to use a power serie expansion using exact arithmetic (using infinite precision of Integer and Fraction) up to a reasonnable length (for example when new terms are several binades below the ulp), then perform a single rounding operation. For example, testing exp(x) at precision p.
 

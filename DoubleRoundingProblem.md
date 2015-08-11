@@ -23,10 +23,10 @@ Unluckily, we rounded twice consecutively to lower, while a single rounding oper
 
 This can also occur the other way around, rounding twice upper instead of lower:
 
-| f                 | 1.001 | 0111 | 10... |
-|:------------------|:---------------------|
-| round8(f)         | 1.001 | 1000         |
-| round4(round8(f)) | 1.010                |
+| f                 | 1.001  0111  10... |
+|:------------------|:-------------------|
+| round8(f)         | 1.001  1000        |
+| round4(round8(f)) | 1.010              |
 
 In other words, round4(round8(f)) is different than round4(f). The problem is when the first rounding operation leads to an exact tie.
 
