@@ -1,0 +1,58 @@
+# Introduction #
+
+ArbitraryPrecisionFloat is available in Squeak and Pharo as a pair of Monticello packages.
+
+
+# Details #
+
+What do you need to play with ArbitraryPrecisionFloat in Squeak or Pharo?
+  * install a [Squeak](http://squeak.org/) or [Pharo](http://pharo-project.org/) virtual machine and image (refer to instructions on the respective sites)
+  * open the Squeak/Pharo image
+  * from there, open a Monticello browser
+  * from there, add a Monticello HTTP repository pointing on http://www.squeaksource.com/ArbitraryPrecisionFl, and open the repository
+  * from there download a version of the packages ArbitraryPrecisionFloat and ArbitraryPrecisionFloatTests from this repository (you might want to check http://www.squeaksource.com/ArbitraryPrecisionFl.html for revision history).
+  * Then, refer to [UsingArbitraryPrecisionFloat](UsingArbitraryPrecisionFloat) to get a short introduction about usage.
+
+Another possibility is to open a workspace, enter following code snippet, and evaluate it with do it menu:
+```
+"In Squeak"
+Installer ss
+       project: 'ArbitraryPrecisionFl';
+       install: 'ArbitraryPrecisionFloat';
+       install: 'ArbitraryPrecisionFloatTests'.
+```
+or:
+```
+"In Pharo 1 and 2"
+Gofer new
+    squeaksource: 'ArbitraryPrecisionFl';
+    package: 'ArbitraryPrecisionFloat';
+    load;
+    package: 'ArbitraryPrecisionFloatTests';
+    load.
+```
+
+In Pharo 3.0, the ExtendedNumberParser is missing, so another package is necessary:
+```
+"In Pharo 3"
+Gofer new
+    squeaksource: 'ArbitraryPrecisionFl';
+    package: 'ExtendedNumberParser';
+    load;
+    package: 'ArbitraryPrecisionFloat';
+    load;
+    package: 'ArbitraryPrecisionFloatTests';
+    load.
+```
+
+Alternatively, a [Metacello](http://code.google.com/p/metacello/) configuration is maintained and should work in all versions:
+```
+Gofer new
+    squeaksource: 'ArbitraryPrecisionFl';
+    package: 'ConfigurationOfArbitraryPrecisionFloat';
+    load.
+(ConfigurationOfArbitraryPrecisionFloat project version: '1.0') load.
+(ConfigurationOfArbitraryPrecisionFloat project version: '1.0') load: 'Tests'.
+```
+
+Note that the package is expected to work on Squeak trunk but also back to Squeak 3.9 and possibly earlier, and thus also on all flavours of Pharo to date.
